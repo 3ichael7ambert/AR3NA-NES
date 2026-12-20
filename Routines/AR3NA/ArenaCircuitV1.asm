@@ -305,21 +305,50 @@ palLoop:
  inx
  cpx #32
  bne palLoop
+ lda #$23
+ sta $2006
+ lda #$c0
+ sta $2006
  lda mode
  cmp #1
- bne blackDone
+ beq arenaZone
+ ldx #0
+loadCardAttr:
+ lda CardAttr,x
+ sta $2007
+ inx
+ cpx #64
+ bne loadCardAttr
+ rts
+arenaZone:
+ ldx ring
+ lda ArtLo,x
+ sta p
+ lda ArtHi,x
+ sta p+1
+ ldy #176
+zoneAttr:
+ lda (p),y
+ sta $2007
+ iny
+ cpy #240
+ bne zoneAttr
  lda #$3f
  sta $2006
- lda #1
+ lda #0
  sta $2006
  lda ring
- lsr a
- lsr a
+ and #$0c
+ asl a
+ asl a
  tax
- lda tones,x
+ ldy #16
+zoneColor:
+ lda ZoneColors,x
  sta $2007
- lda fields,x
- sta $2007
+ inx
+ dey
+ bne zoneColor
 blackDone:
  rts
 display:
@@ -381,6 +410,10 @@ loadGrid:
  iny
  cpy #176
  bne loadGrid
+ lda ArtLo,x
+ sta p
+ lda ArtHi,x
+ sta p+1
  lda #$20
  sta $2006
  lda #$c0
@@ -398,25 +431,10 @@ line:
  lda #16
  sta col
 meta:
- ldx grid+$30,y
- lda floorTiles,x
- cpx #0
- bne normalTile
- tya
- eor row
- and #$0f
- cmp #4
- bne plainTile
- lda #113
- bne normalTile
-plainTile:
- lda #0
-normalTile:
+ lda (p),y
  sta tile
  lda row
  and #1
- beq topTile
- cpx #0
  beq topTile
  inc tile
  inc tile
@@ -1271,11 +1289,8 @@ silent:
 soundEnd:
  rts
 palette:
- .db $0f,$11,$0c,$30,$0f,$11,$0c,$30,$0f,$11,$0c,$30,$0f,$11,$0c,$30
+ .db $0f,$11,$0c,$30,$0f,$2c,$11,$30,$0f,$06,$27,$30,$0f,$26,$16,$38
  .db $0f,$01,$21,$30,$0f,$06,$16,$37,$0f,$07,$27,$30,$0f,$00,$10,$30
-tones: .db $11,$19,$14,$17
-fields: .db $0c,$09,$04,$07
-floorTiles: .db 0,100,96,104,108
 dx: .db 0,0,1,$ff
 dy: .db 1,$ff,0,0
 facings: .db 0,48,6,6

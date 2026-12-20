@@ -28,8 +28,11 @@ def label(x,y,s):
 def rect(y,x,w,k):return db([0x20+y//8,32*(y%8)+x,w]+[k]*w)
 def center(y,s):return label(-1,y,s)
 logo=['01110 11110 11110 10001 01110','10001 10001 00001 11001 10001','11111 11110 01110 10101 11111','10001 10100 00001 10011 10001','10001 10010 11110 10001 10001']
-def banner():return ''.join(db([32,32*(4+i)+2,29]+[112 if c=='1' else 192 for c in row]) if i<4 else db([33,2,29]+[112 if c=='1' else 192 for c in row]) for i,row in enumerate(logo))
-out='TitleText:\n'+banner()+center(11,'C I R C U I T')+center(15,'16 RINGS    4 WARDENS')+center(18,'D PAD  MOVE AND AIM')+center(20,'A  FIRE     B  PULSE')+center(22,'START  PAUSE OR RESUME')+center(26,'PRESS START')+db([0])
+from arena_art import stage,palettes
+def banner():
+ return ''.join(db([32+(6+i)//8,32*((6+i)%8)+2,29]+[112 if c=='1' else 192 for c in row]) for i,row in enumerate(logo))
+mark=''.join(db([32,32*(i+1)+4,4]+list(range(116+4*i,120+4*i))) for i in range(4))
+out='TitleText:\n'+mark+label(10,3,'DRUNK KITTY STUDIO')+banner()+center(12,'C I R C U I T')+center(15,'16 RINGS    4 WARDENS')+center(18,'D PAD  MOVE AND AIM')+center(20,'A  FIRE     B  PULSE')+center(22,'START  PAUSE OR RESUME')+center(26,'PRESS START')+db([0])
 out+='LostText:\n'+center(9,'OUT OF HEARTS')+center(13,'DODGE THE RED SPARKS')+center(15,'USE B TO CLEAR THE AIR')+center(20,'START  RETRY THIS RING')+center(23,'SELECT  TITLE')+db([0])
 out+='WinText:\n'+banner()+center(12,'CIRCUIT CHAMPION')+center(16,'16 RINGS CLEARED')+center(18,'4 WARDENS DEFEATED')+center(20,'PERFECT RINGS  00')+center(24,'START  TITLE')+db([0])
 out+='HudText:\n'+label(2,2,'RING')+label(12,2,'HP')+label(22,2,'PULSE')+label(2,4,'LEFT')+db([0])
@@ -37,6 +40,9 @@ out+='NormalText:\n'+db(txt('SELECT  NORMAL'))+'ExpertText:\n'+db(txt('SELECT  E
 out+='Paused:\n'+db(txt('   PAUSED   '))+'ClearText:\n'+db(txt(' RING CLEAR '))+'PerfectText:\n'+db(txt('  PERFECT!  '))+'BossText:\n'+db(txt('   WARDEN   '))
 out+='Names:\n'+''.join(db(txt(s.center(12))) for s in names)
 out+='GridLo:\n .db '+','.join('<Grid'+str(i) for i in range(16))+'\nGridHi:\n .db '+','.join('>Grid'+str(i) for i in range(16))+'\n'
+out+='ZoneColors:\n'+''.join(db(a) for a in palettes())
+out+='CardAttr:\n'+db([0xa5,0xaa,0xaa,0xaa,0xaa,0xaa,0xaa,0xaa,0x50,0x5a,0x55,0x55,0x55,0x55,0x55,0x55]+[0x55]*8+[0xff]*8+[0x00]*24+[0x55]*8)
+out+='ArtLo:\n .db '+','.join('<Art'+str(i) for i in range(16))+'\nArtHi:\n .db '+','.join('>Art'+str(i) for i in range(16))+'\n'
 for i,rs in enumerate(blocks):
  grid=[1 if x in (0,15) or y in (3,13) else 0 for y in range(3,14) for x in range(16)]
  for x,y,w,h in rs:
@@ -53,6 +59,9 @@ for i,rs in enumerate(blocks):
   if v==1:
    x=j%16
    grid[j]=(4 if x in (0,15) else 1) if j//16 in (0,10) else 3
+ plane=stage(i,grid)
+ assert len(plane)==240
+ out+=f'Art{i}:\n'+''.join(db(plane[j:j+16]) for j in range(0,240,16))
  out+=f'Grid{i}:\n'+''.join(db(grid[j:j+16]) for j in range(0,len(grid),16))
 Path('Rings.asm').write_text(out,encoding='ascii')
 print('All 16 rings connected. Player and 5 possible spawns clear in each.')

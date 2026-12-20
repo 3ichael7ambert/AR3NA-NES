@@ -21,3 +21,11 @@ From the repository root, with NESmaker's asm6.exe available on the command path
 The NTSC build uses mapper 0 with 16 KiB PRG and 8 KiB CHR. It should be 24,592 bytes including the iNES header. The release was also assembled through MainASM.asm in a separate copy of NESmaker's GameEngineData with this project's exported files and routines applied. Both outputs matched.
 
 Check title selection, diagonal movement against walls, pause, pulse use, loss, retry and the victory screen. Both modes were cleared with controller input in JSNES.
+
+## Drunk Kitty Studio color edition
+
+This build gives each zone its own hardware palettes, patterned floor, rails and four-tile bumpers. The title card uses a four-by-four tile studio emblem. The original collision map, enemy behavior, firing, controls, pulse charges and difficulty settings are preserved.
+
+The art generator is in Routines/AR3NA/arena_art.py. Run layout.py and detail.py from that directory after editing the patterns or palettes. The first generates the 16 tile lists and PPU attribute tables from the collision grids. The second fills the 96 reserved background tiles. The NESmaker base script still targets NROM-128. No extra mapper or CHR bank is required.
+
+[Play the game](https://www.drunkyetistudio.com/roms/play-nes/) or [download the cartridge](https://www.drunkyetistudio.com/roms/ar3na-circuit.nes). [Sharing terms](https://www.drunkyetistudio.com/roms/play-nes/terms.txt) cover the unchanged ROM only. Copyright is retained. No resale.

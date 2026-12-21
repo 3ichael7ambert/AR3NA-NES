@@ -30,12 +30,12 @@ def hub(x,y):
 def floor(x,y,k):
  a,b=min(x,15-x),min(y,15-y)
  if min(a,b)==0:return 0 if max(a,b)<2 else 1
- if k==0:return 2 if (x,y)==(4,11) else 1
+ if k==0:return 2 if (x,y) in [(4,11),(11,4),(4,12),(10,4)] else 0 if (a,b)==(1,1) else 1
  if k==1:return 2 if (x==3 or y==3) and a+b<=8 and x<7 and y<7 else 1
  if k==2:return 2 if x==y and 4<=x<=11 or x+y==15 and 4<=x<=11 else 1
  if k==3:return 2 if (x+y)%5==0 and abs(x-y)<5 else 1
- if k==4:return 2 if y in (6,9) else 1
- if k==5:return 2 if x in (6,9) else 1
+ if k==4:return 2 if y in (6,9) or a==b==3 else 0 if y in (7,8) else 1
+ if k==5:return 2 if x in (6,9) or a==b==3 else 0 if x in (7,8) else 1
  if k==6:return 2 if a+b in (8,12) else 1
  if k==7:return 3 if a==b==6 else 2 if a==b==5 else 1
  if k==8:return 0 if y<4 or x<3 else 1
@@ -43,24 +43,44 @@ def floor(x,y,k):
  return 0 if x<3 else 1
 def extras(tile):
  # 116..131. The studio emblem is four tiles wide.
- def cat(x,y):
-  a=min(x,31-x)
-  if y<2 or y>29 or a<1:return 0
-  if y<9 and (a<4 or a>4+(y-2)*2):return 0
-  if y<12 and a<4:return 0
-  if y>21 and a<(y-21)*1.48:return 0
-  if y<10 and a>=5 and a<y-1:return 1
-  if y in (12,13,16) and a<7:return 1
-  if 14<=y<=19 and 6<=a<=12 and 2*y>=a+22 and y<=a+9:return 3 if a==9 and y==16 else 0
-  if y in (20,21) and a>13:return 0
-  if y>=20 and abs(a-10)<y-18:return 3
-  if y>21 and a>=10:return 3
-  if y>18 and a<5:return 1
-  if y<13 and a>=13 and (x//2)%2==0:return 1
-  return 2
+ emblem=[
+  '00000000000000000000000000000000',
+  '00000000000000000000000000000000',
+  '00000000000000000000000000000000',
+  '00001100000001213100000000000000',
+  '00122210000023333333100000000000',
+  '00212221001233333333110011000000',
+  '00211120033333333333332122200000',
+  '00212211333333333333333221110000',
+  '00121103333322333233333221211000',
+  '00010023333222222222333222121000',
+  '00000033332222222222233322210000',
+  '00000133322200122012233333000000',
+  '00000233322220021012223333200000',
+  '00000333322210122002223333300000',
+  '00002333322211222222223333310000',
+  '00033333322222101222223333320000',
+  '00233333322222222232223333331000',
+  '00013333222222222222222333331000',
+  '00023333222222222222222333332000',
+  '00033333322222222222223333333000',
+  '10033333322222222222223333331001',
+  '21023333332222222222233333330012',
+  '22001333333322222222333333310022',
+  '22001333333333222333333333300221',
+  '22001333333333333333333333201221',
+  '21210333333333333333333333102222',
+  '12222211333333333333333333012102',
+  '22012000333333333333331230222000',
+  '22122220133302333233330012210000',
+  '22222220013100332023310022212100',
+  '00000000000000000000000000000000',
+  '00000000000000000000000000000000',
+ ]
+ def yeti(x,y):return int(emblem[y][x])
  art=bytearray()
  for j in range(4):
-  for i in range(4):art+=tile(lambda x,y:cat(8*i+x,8*j+y))
+  for i in range(4):art+=tile(lambda x,y:yeti(8*i+x,8*j+y))
  # 132..147 bumpers, 148..191 flooring and shadows.
  for fn,n in ((wall,4),(floor,11)):
   for k in range(n):

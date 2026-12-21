@@ -22,7 +22,7 @@ The NTSC build uses mapper 0 with 16 KiB PRG and 8 KiB CHR. It should be 24,592 
 
 Check title selection, diagonal movement against walls, pause, pulse use, loss, retry and the victory screen. Both modes were cleared with controller input in JSNES.
 
-## Drunk Kitty Studio color edition
+## Drunk Yeti Studio color edition
 
 This build gives each zone its own hardware palettes, patterned floor, rails and four-tile bumpers. The title card uses a four-by-four tile studio emblem. The original collision map, enemy behavior, firing, controls, pulse charges and difficulty settings are preserved.
 

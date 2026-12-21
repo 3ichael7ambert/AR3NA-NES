@@ -32,7 +32,7 @@ from arena_art import stage,palettes
 def banner():
  return ''.join(db([32+(6+i)//8,32*((6+i)%8)+2,29]+[112 if c=='1' else 192 for c in row]) for i,row in enumerate(logo))
 mark=''.join(db([32,32*(i+1)+4,4]+list(range(116+4*i,120+4*i))) for i in range(4))
-out='TitleText:\n'+mark+label(10,3,'DRUNK KITTY STUDIO')+banner()+center(12,'C I R C U I T')+center(15,'16 RINGS    4 WARDENS')+center(18,'D PAD  MOVE AND AIM')+center(20,'A  FIRE     B  PULSE')+center(22,'START  PAUSE OR RESUME')+center(26,'PRESS START')+db([0])
+out='TitleText:\n'+mark+label(10,3,'DRUNK YETI STUDIO')+banner()+center(12,'C I R C U I T')+center(15,'16 RINGS    4 WARDENS')+center(18,'D PAD  MOVE AND AIM')+center(20,'A  FIRE     B  PULSE')+center(22,'START  PAUSE OR RESUME')+center(26,'PRESS START')+db([0])
 out+='LostText:\n'+center(9,'OUT OF HEARTS')+center(13,'DODGE THE RED SPARKS')+center(15,'USE B TO CLEAR THE AIR')+center(20,'START  RETRY THIS RING')+center(23,'SELECT  TITLE')+db([0])
 out+='WinText:\n'+banner()+center(12,'CIRCUIT CHAMPION')+center(16,'16 RINGS CLEARED')+center(18,'4 WARDENS DEFEATED')+center(20,'PERFECT RINGS  00')+center(24,'START  TITLE')+db([0])
 out+='HudText:\n'+label(2,2,'RING')+label(12,2,'HP')+label(22,2,'PULSE')+label(2,4,'LEFT')+db([0])
